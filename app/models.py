@@ -1,13 +1,7 @@
 '''
-<<<<<<< HEAD
 CS3250 - Software Development Methods and Tools - Project 3 Final
 Team:SyntaxErrorz
 Description: Project 3 User Task Management
-=======
-CS3250 - Software Development Methods and Tools - Fall 2023
-Team: Team Syntax Errorz
-Description: Final Project
->>>>>>> dev
 '''
 
 from app import db
@@ -18,6 +12,7 @@ import bcrypt
 class User(db.Model, UserMixin):
     __tablename__ = 'users'
     id = db.Column(db.String, primary_key=True)
+    name = db.Column(db.String, unique=True, nullable=False)
     email = db.Column(db.String, unique=True, nullable=False)
     password = db.Column(db.String, nullable=False)
     

@@ -18,7 +18,7 @@ Description: Project 3 User Task Management
     {% endif %}
 {% endwith %}
 <header>
-    <h1>Welcome, {{ user.name }}</h1>
+    <h1>Welcome, {{ current_user.name }}</h1>
     <h2>Active Tasks</h2>
 </header>
 <table>

@@ -1,13 +1,7 @@
 '''
-<<<<<<< HEAD
 CS3250 - Software Development Methods and Tools - Project 3 Final
 Team:SyntaxErrorz
 Description: Project 3 User Task Management
-=======
-CS3250 - Software Development Methods and Tools - Fall 2023
-Team: Team Syntax Errorz
-Description: Final Project
->>>>>>> dev
 '''
 
 from flask_wtf import FlaskForm
@@ -16,6 +10,7 @@ from wtforms.validators import DataRequired, InputRequired, Length
 
 class SignUpForm(FlaskForm):
     id = StringField('Id', validators=[DataRequired()])
+    name = StringField('Name', validators=[DataRequired()])
     email = EmailField('Email', validators=[DataRequired()])
     password = PasswordField('Password', validators=[DataRequired()])
     password_confirm = PasswordField('Confirm Password', validators=[DataRequired()])
@@ -24,7 +19,9 @@ class SignUpForm(FlaskForm):
 class SubUserSignUpForm(FlaskForm):
     id = StringField('Id', validators=[DataRequired()])
     email = EmailField('Email', validators=[DataRequired()])
-    name = StringField('Last Name', validators=[DataRequired()])
+    name = StringField('Name', validators=[DataRequired()])
+    password = PasswordField('Password', validators=[DataRequired()])
+    password_confirm = PasswordField('Confirm Password', validators=[DataRequired()])
     submit = SubmitField('Submit')
 
 class SignInForm(FlaskForm):

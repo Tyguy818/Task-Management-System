@@ -91,3 +91,39 @@ Steps to deploy Docker Container:
 4. With the container running, access the application on a web browser
     - 'http://localhost:5000'
 
+Steps to run locally through terminal:
+1. Ensure you're using Python 3.11 or 3.12
+(Python 3.14 will cause compatibility issues with the SQLAlchemy version used in this project)
+copy into terminal: python --version
+2. Navigate to your desired directory
+3. Create Virtual Environment
+copy into terminal: py -3.11 -m venv venv
+
+or if you have Python 3.12
+copy into terminal: py -3.12 -m venv venv
+
+4. Activate Virtual Environment
+copy into terminal: .\venv\Scripts\Activate.ps1
+
+If you get an execution policy error, run:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+You should see "(venv)" at the beginning of your command prompt.
+
+5. Verify Virtual Environment Python Version
+copy into terminal: python --version
+
+Should show Python 3.11.x or 3.12.x
+
+6. Install Dependencies
+pip install -r requirements.txt
+
+7. Set Environment Variables
+copy into terminal:
+$env:SECRET_KEY= "syntaxerroz_v2.1"
+$env:FLASK_APP = "app"
+
+8. Run the Application
+copy into terminal: flask run
+
+The application should now be running at `http://127.0.0.1:5000/`

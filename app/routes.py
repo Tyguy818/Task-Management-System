@@ -73,6 +73,7 @@ def users_signup():
         # Create a new User object and save it to the database
         new_user = User(
             id=form.id.data,
+            name=form.name.data,
             email=form.email.data,
             password=hashed_password,
         )
@@ -94,6 +95,10 @@ def users_signin():
         user = User.query.filter_by(id=form.id.data).first()
         subuser = SubUser.query.filter_by(id=form.id.data).first()
 
+        print(f"DEBUG: Looking for ID: {form.id.data}")
+        print(f"DEBUG: User found: {user is not None}")
+        print(f"DEBUG: Subuser found: {subuser is not None}")
+
         # If subuser deactivated, display error message
         if subuser and subuser.status == 'Inactive':
             flash('Subuser is deactivated. Only the primary user can reactivate this account.', 'error')
@@ -106,31 +111,37 @@ def users_signin():
 
         # Check the password for regular users
         if user and user.password:
-            # Make sure hashed_password is in bytes
+            print(f"DEBUG: Checking regular user password")
             hashed_password = user.password.encode('utf-8') if isinstance(user.password, str) else user.password
-
+            
             if bcrypt.checkpw(form.password.data.encode('utf-8'), hashed_password):
-                # If the password matches, authenticate the regular user
+                print(f"DEBUG: Regular user login SUCCESS")
                 login_user(user)
-
-                # Redirect to the "/tasks" page
                 return redirect(url_for('list_tasks'))
             else:
-                flash('Invalid password', 'error')
+                print(f"DEBUG: Regular user password FAILED")
 
         # Check the password for sub-users
         if subuser and subuser.password:
-            # Make sure hashed_password is in bytes
+            print(f"DEBUG: Checking subuser password")
+            print(f"DEBUG: Subuser password from DB type: {type(subuser.password)}")
+            print(f"DEBUG: Password entered: {form.password.data}")
+            
+            # The password for subuser should be: {primary_user_id}{first_3_letters_of_name_lowercase}
+            expected_password = f"{subuser.user_id}{subuser.name[:3].lower()}"
+            print(f"DEBUG: Expected password format: {expected_password}")
+            
             hashed_password = subuser.password.encode('utf-8') if isinstance(subuser.password, str) else subuser.password
 
             if bcrypt.checkpw(form.password.data.encode('utf-8'), hashed_password):
-                # If the password matches, authenticate the sub-user
+                print(f"DEBUG: Subuser login SUCCESS")
                 login_user(subuser)
-
-                # Redirect to the "/tasks" page
                 return redirect(url_for('list_tasks'))
             else:
-                flash('Invalid password', 'error')
+                print(f"DEBUG: Subuser password FAILED")
+
+        # If we get here, password was wrong for both user types
+        flash('Invalid password', 'error')
 
     return render_template('users_signin.html', form=form)
 
